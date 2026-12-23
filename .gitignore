@@ -4,3 +4,5 @@ __pycache__/
 *.vcd
 *.fst
 venv/
+a.out
+sim_build*/
