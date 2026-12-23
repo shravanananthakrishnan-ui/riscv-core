@@ -14,3 +14,7 @@ COCOTB_TEST_MODULES = test_$(DUT)
 export PYTHONPATH := $(PWD)/tb:$(PYTHONPATH)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
+
+ifeq ($(DUT),adder_cla)
+VERILOG_SOURCES += $(PWD)/rtl/cla_block.sv $(PWD)/rtl/cla_lookahead.sv
+endif
