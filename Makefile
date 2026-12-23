@@ -3,6 +3,8 @@ TOPLEVEL_LANG = verilog
 
 DUT ?= cla_lookahead
 
+SIM_BUILD = sim_build_$(DUT)
+
 VERILOG_SOURCES = $(PWD)/rtl/$(DUT).sv
 COMPILE_ARGS += -g2012
 
