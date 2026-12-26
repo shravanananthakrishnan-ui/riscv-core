@@ -1,0 +1,7 @@
+read_verilog -sv rtl/adder/adder_cla.sv
+read_verilog -sv rtl/adder/cla_lookahead.sv
+read_verilog -sv rtl/adder/cla_block.sv
+synth -top adder_cla -flatten
+abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
+stat
+ltp -noff

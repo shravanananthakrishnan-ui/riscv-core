@@ -1,4 +1,4 @@
-read_verilog -sv rtl/adder_baseline.sv
+read_verilog -sv rtl/adder/adder_baseline.sv
 synth -top adder_baseline -flatten
 abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
 stst

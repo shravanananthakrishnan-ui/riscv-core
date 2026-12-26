@@ -1,4 +1,4 @@
-read_verilog -sv rtl/adder_bk.sv
+read_verilog -sv rtl/adder/adder_bk.sv
 synth -top adder_bk -flatten
 abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
 stat

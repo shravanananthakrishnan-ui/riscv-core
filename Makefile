@@ -1,20 +1,20 @@
 SIM ?= icarus
 TOPLEVEL_LANG = verilog
+DUT ?= adder_cla
 
-DUT ?= cla_lookahead
+SIM_BUILD = build/$(DUT)
+export COCOTB_RESULTS_FILE = $(SIM_BUILD)/results.xml
 
-SIM_BUILD = sim_build_$(DUT)
-
-VERILOG_SOURCES = $(PWD)/rtl/$(DUT).sv
+VERILOG_SOURCES = $(shell find $(PWD)/rtl -name $(DUT).sv)
+ifeq ($(DUT),adder_cla)
+VERILOG_SOURCES += $(PWD)/rtl/adder/cla_block.sv $(PWD)/rtl/adder/cla_lookahead.sv
+endif
 COMPILE_ARGS += -g2012
 
 COCOTB_TOPLEVEL = $(DUT)
 COCOTB_TEST_MODULES = test_$(DUT)
 
-export PYTHONPATH := $(PWD)/tb:$(PYTHONPATH)
+TB_DIRS := $(shell find $(PWD)/tb -type d -printf '%p:')
+export PYTHONPATH := $(TB_DIRS)$(PYTHONPATH)
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
-
-ifeq ($(DUT),adder_cla)
-VERILOG_SOURCES += $(PWD)/rtl/cla_block.sv $(PWD)/rtl/cla_lookahead.sv
-endif

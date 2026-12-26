@@ -1,4 +1,4 @@
-read_verilog -sv rtl/cla_block.sv rtl/cla_lookahead.sv rtl/adder_cla.sv
-synth -top adder_cla -flatten
+read_verilog -sv rtl/adder/adder_bk.sv
+synth -top adder_bk -flatten
 abc -liberty lib/sky130_fd_sc_hd__tt_025C_1v80.lib -script +strash;dch,-f;map;topo;stime,-p
 stat -liberty lib/sky130_fd_sc_hd__tt_025C_1v80.lib

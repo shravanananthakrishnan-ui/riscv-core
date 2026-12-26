@@ -1,0 +1,21 @@
+docs/adder_baseline_sub_synth.log:   Number of cells:                272
+docs/adder_baseline_sub_synth.log:   Number of cells:                209
+docs/adder_baseline_sub_synth.log:Longest topological path in adder_baseline_sub (length=57):
+docs/adder_bk_synth.log:   Number of cells:                372
+docs/adder_bk_synth.log:   Number of cells:                241
+docs/adder_bk_synth.log:Longest topological path in adder_bk (length=45):
+docs/cla_synth.log:   Number of cells:                430
+docs/cla_synth.log:   Number of cells:                295
+docs/cla_synth.log:Longest topological path in adder_cla (length=31):
+docs/timing_adder_baseline_sub.log:   Number of cells:                272
+docs/timing_adder_baseline_sub.log:ABC: WireLoad = "none"  Gates =    353 ( 13.6 %)   Cap =  4.9 ff (  1.9 %)   Area =     1853.03 ( 86.4 %)   Delay =  2329.51 ps  (  7.1 %)               
+docs/timing_adder_baseline_sub.log:   Number of cells:                353
+docs/timing_adder_baseline_sub.log:   Chip area for module '\adder_baseline_sub': 1853.027200
+docs/timing_adder_bk.log:   Number of cells:                372
+docs/timing_adder_bk.log:ABC: WireLoad = "none"  Gates =    418 ( 14.8 %)   Cap =  4.9 ff (  2.1 %)   Area =     2112.03 ( 85.2 %)   Delay =  2155.73 ps  (  4.1 %)               
+docs/timing_adder_bk.log:   Number of cells:                418
+docs/timing_adder_bk.log:   Chip area for module '\adder_bk': 2112.025600
+docs/timing_adder_cla.log:   Number of cells:                430
+docs/timing_adder_cla.log:ABC: WireLoad = "none"  Gates =    520 ( 15.0 %)   Cap =  5.0 ff (  2.1 %)   Area =     2518.67 ( 85.0 %)   Delay =  1950.74 ps  ( 13.1 %)               
+docs/timing_adder_cla.log:   Number of cells:                529
+docs/timing_adder_cla.log:   Chip area for module '\adder_cla': 2518.665600
