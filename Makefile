@@ -7,7 +7,7 @@ export COCOTB_RESULTS_FILE = $(SIM_BUILD)/results.xml
 
 VERILOG_SOURCES = $(shell find $(PWD)/rtl -name $(DUT).sv)
 ifeq ($(DUT),adder_cla)
-VERILOG_SOURCES += $(PWD)/rtl/adder/cla_block.sv $(PWD)/rtl/adder/cla_lookahead.sv
+VERILOG_SOURCES += $(PWD)/rtl/alu/adder/cla_block.sv $(PWD)/rtl/alu/adder/cla_lookahead.sv
 endif
 COMPILE_ARGS += -g2012
 
