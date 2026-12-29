@@ -9,6 +9,10 @@ VERILOG_SOURCES = $(shell find $(PWD)/rtl -name $(DUT).sv)
 ifeq ($(DUT),adder_cla)
 VERILOG_SOURCES += $(PWD)/rtl/alu/adder/cla_block.sv $(PWD)/rtl/alu/adder/cla_lookahead.sv
 endif
+
+ifeq ($(DUT),alu)
+VERILOG_SOURCES += $(PWD)/rtl/alu/adder/adder_cla.sv $(PWD)/rtl/alu/adder/cla_block.sv $(PWD)/rtl/alu/adder/cla_lookahead.sv $(PWD)/rtl/alu/comparator_unit.sv $(PWD)/rtl/alu/logical_unit.sv $(PWD)/rtl/alu/shifter_unit.sv
+endif
 COMPILE_ARGS += -g2012
 
 COCOTB_TOPLEVEL = $(DUT)
