@@ -34,3 +34,28 @@ async def test_register_file(dut):
         await FallingEdge(dut.clk)
         assert int(dut.read_data_A.value) == expected_read(i)
         assert int(dut.read_data_B.value) == expected_read(31 - i)
+
+@ cocotb.test()
+async def random_cases(dut):
+    cocotb.start_soon(Clock(dut.clk, 10, unit = "ns").start())
+    await FallingEdge(dut.clk)
+
+    for _ in range(1000):
+        write_enable = random.randint(0, 1)
+        write_address = random.randint(0, 31)
+        write_data = random.getrandbits(32)
+
+        read_address_A = random.randint(0, 31)
+        read_address_B = random.randint(0, 31)
+
+        dut.write_enable.value = write_enable
+        dut.write_address.value = write_address
+        dut.write_data.value = write_data
+        dut.read_address_A.value = read_address_A
+        dut.read_address_B.value = read_address_B
+
+        await FallingEdge(dut.clk)
+
+        expected_write(write_enable, write_address, write_data)
+        assert int(dut.read_data_A.value) == expected_read(read_address_A)
+        assert int(dut.read_data_B.value) == expected_read(read_address_B)
